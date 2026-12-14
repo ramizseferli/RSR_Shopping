@@ -1167,3 +1167,154 @@ margin-top: auto;
         height: 280px;
     }
 }
+
+/* =========================================
+   MOBİL OPTİMİZASİYA (TELEFON EKRANLARI ÜÇÜN)
+   ========================================= */
+@media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 1. Yuxarı endirim zolağı və başlıq (Header) */
+    .top-bar, .promo-bar {
+        font-size: 11px !important;
+        padding: 6px 10px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 6px !important;
+    }
+
+    .header-container {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 10px 12px !important;
+    }
+
+    .brand-logo {
+        order: 1;
+    }
+
+    .logo-title {
+        font-size: 18px !important;
+    }
+
+    .header-actions {
+        order: 2;
+        margin-left: auto !important;
+        gap: 12px !important;
+    }
+
+    /* Telefonda yazıların yer tutub menyunu sıxmaması üçün yalnız ikonlar qalır */
+    .header-actions .action-label {
+        display: none !important;
+    }
+
+    /* Axtarış çubuğu aşağı sətirdə tam eni tutur */
+    .search-bar, .search-box, .search-container, .header-container form {
+        order: 3 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+        margin: 0 !important;
+    }
+
+    .search-bar select, .search-box select {
+        display: none !important;
+    }
+
+    /* 2. Kateqoriya menyusu (AliExpress kimi sağa-sola sürüşdürülən olur) */
+    nav, .nav-bar, .sub-nav, .categories-nav, .menu-bar {
+        display: flex !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px !important;
+        padding: 10px 12px !important;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar, .nav-bar::-webkit-scrollbar, .sub-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 3. Əsas Hero bölməsi (Sol menyu + Banner + Sağ kart alt-alta düzülür) */
+    .hero-grid, .hero-section, .main-banner-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .hero-sidebar, .left-categories, .welcome-card, .hero-right {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .slider-container, .hero-slider {
+        height: 220px !important;
+        min-height: 220px !important;
+    }
+
+    .slider-slide h1, .slider-slide h2 {
+        font-size: 20px !important;
+    }
+
+    /* 4. SuperDeals və Sort çubuğu */
+    .flash-header, .deals-bar, .sort-bar, .filter-bar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        font-size: 13px !important;
+    }
+
+    /* 5. Məhsul kartları (Telefonda səliqəli 2 sütunlu düzülüş) */
+    #products-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .product-card {
+        padding: 10px !important;
+    }
+
+    .product-img-wrap img {
+        height: 140px !important;
+    }
+
+    .product-title {
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+    }
+
+    .price-current {
+        font-size: 15px !important;
+    }
+
+    .btn-add-cart {
+        font-size: 12px !important;
+        padding: 7px 6px !important;
+    }
+
+    /* 6. Səbət və AI Chatbot pəncərəsi ekrandan daşmasın */
+    .cart-panel {
+        width: 100% !important;
+        max-width: 100vw !important;
+    }
+
+    .chatbot-window {
+        width: calc(100vw - 24px) !important;
+        right: 12px !important;
+        bottom: 75px !important;
+        max-height: 70vh !important;
+    }
+}
