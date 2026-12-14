@@ -12,7 +12,7 @@
     <!-- Google Font Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -101,18 +101,18 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <div class="dropdown-menu">
-                            <a href="empty.html"><i class="fa-solid fa-laptop"></i> Tech & Electronics</a>
-                            <a href="empty.html"><i class="fa-solid fa-shirt"></i> Fashion & Apparel</a>
-                            <a href="empty.html"><i class="fa-solid fa-house-laptop"></i> Home & Kitchen</a>
-                            <a href="empty.html"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a>
-                            <a href="empty.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Beauty & Health</a>
+                            <a href="electronics.html"><i class="fa-solid fa-laptop"></i> Tech & Electronics</a>
+                            <a href="fashion.html"><i class="fa-solid fa-shirt"></i> Fashion & Apparel</a>
+                            <a href="home.html"><i class="fa-solid fa-house-laptop"></i> Home & Kitchen</a>
+                            <a href="sports.html"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</a>
+                            <a href="beauty.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Beauty & Health</a>
                         </div>
                     </div>
-                    <a href="empty.html" class="highlight-link"><i class="fa-solid fa-bolt"></i> SuperDeals</a>
-                    <a href="empty.html" class="nav-link"><i class="fa-solid fa-crown"></i> RSR Plus</a>
-                    <a href="empty.html" class="nav-link">Top Brands</a>
-                    <a href="empty.html" class="nav-link">Weekly Specials</a>
-                    <a href="empty.html" class="nav-link">Choice Items</a>
+                    <a href="superdeals.html" class="highlight-link"><i class="fa-solid fa-bolt"></i> SuperDeals</a>
+                    <a href="rsr-plus.html" class="nav-link"><i class="fa-solid fa-crown"></i> RSR Plus</a>
+                    <a href="top-brands.html" class="nav-link">Top Brands</a>
+                    <a href="weekly-specials.html" class="nav-link">Weekly Specials</a>
+                    <a href="choice-items.html" class="nav-link">Choice Items</a>
                 </div>
                 <div class="nav-badge-info">
                     <i class="fa-solid fa-truck-fast"></i> Fast 7-Day Global Delivery
@@ -131,16 +131,11 @@
             <aside class="hero-sidebar">
                 <div class="sidebar-title">Explore Categories</div>
                 <ul class="sidebar-list">
-                    <li><button onclick="filterByCategory('Electronics')"><i class="fa-solid fa-headphones"></i> Audio &
-                            Tech <i class="fa-solid fa-chevron-right arrow"></i></button></li>
-                    <li><button onclick="filterByCategory('Fashion')"><i class="fa-solid fa-vest"></i> Men & Women
-                            Fashion <i class="fa-solid fa-chevron-right arrow"></i></button></li>
-                    <li><button onclick="filterByCategory('Home')"><i class="fa-solid fa-couch"></i> Smart Home Gear <i
-                                class="fa-solid fa-chevron-right arrow"></i></button></li>
-                    <li><button onclick="filterByCategory('Sports')"><i class="fa-solid fa-person-running"></i> Fitness
-                            & Sports <i class="fa-solid fa-chevron-right arrow"></i></button></li>
-                    <li><button onclick="filterByCategory('Beauty')"><i class="fa-solid fa-pump-soap"></i> Beauty &
-                            Personal Care <i class="fa-solid fa-chevron-right arrow"></i></button></li>
+                    <li><button onclick="window.location.href='electronics.html'"><i class="fa-solid fa-headphones"></i> Audio & Tech <i class="fa-solid fa-chevron-right arrow"></i></button></li>
+                    <li><button onclick="window.location.href='fashion.html'"><i class="fa-solid fa-vest"></i> Men & Women Fashion <i class="fa-solid fa-chevron-right arrow"></i></button></li>
+                    <li><button onclick="window.location.href='home.html'"><i class="fa-solid fa-couch"></i> Smart Home Gear <i class="fa-solid fa-chevron-right arrow"></i></button></li>
+                    <li><button onclick="window.location.href='sports.html'"><i class="fa-solid fa-person-running"></i> Fitness & Sports <i class="fa-solid fa-chevron-right arrow"></i></button></li>
+                    <li><button onclick="window.location.href='beauty.html'"><i class="fa-solid fa-pump-soap"></i> Beauty & Personal Care <i class="fa-solid fa-chevron-right arrow"></i></button></li>
                 </ul>
                 <div class="sidebar-promo-card">
                     <i class="fa-solid fa-gift"></i>
@@ -340,6 +335,43 @@
             </div>
         </div>
     </footer>
+    <!-- AI SUPPORT CHATBOT -->
+    <div class="chatbot-wrapper">
+        <button id="chatbot-toggle" class="chatbot-toggle-btn" title="AI Dəstək">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Dəstək</span>
+        </button>
+
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <strong>RSR AI Köməkçi</strong>
+                        <small>Onlayn • Cavab verir</small>
+                    </div>
+                </div>
+                <button id="chatbot-close" class="chatbot-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="chat-msg bot">
+                    Salam! 👋 Mən RSR Shopping AI köməkçisiyəm. Məhsullar, qiymətlər və ya çatdırılma barədə nə sualınız var?
+                </div>
+            </div>
+
+            <div class="chatbot-quick-btns">
+                <button onclick="sendQuickChat('Ən ucuz məhsullar hansılardır?')">Ucuz məhsullar</button>
+                <button onclick="sendQuickChat('Çatdırılma neçə günədir?')">Çatdırılma</button>
+                <button onclick="sendQuickChat('SuperDeals endirimləri')">SuperDeals</button>
+            </div>
+
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbot-input" placeholder="Sualınızı yazın...">
+                <button id="chatbot-send"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
 
     <!-- Custom JavaScript File -->
     <script src="app.js"></script>

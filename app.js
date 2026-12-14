@@ -1,102 +1,114 @@
-/* STREAMING_CHUNK:Initializing mock dataset... */
+// --- GEMINI API KEY (İstəsən açarını bura yaz, boş qalsa daxili AI işləyəcək) ---
+const GEMINI_API_KEY = "";
+
 // --- MOCK PRODUCT DATASET ---
 const productsData = [
-{
-id: 1,
-title: "Lenovo TWS Bluetooth 5.3 Earbuds ANC Active Noise Cancel",
-price: 14.99,
-originalPrice: 49.99,
-rating: 4.8,
-reviews: 1240,
-sales: "10k+",
-category: "Electronics",
-flash: true,
-soldPercent: 85,
-image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
-description: "HD sound quality with ultra-low latency, 30 hours battery life with charging case."
-},
-{
-id: 2,
-title: "Smart Watch AMOLED HD Display Heart Rate Tracker",
-price: 29.50,
-originalPrice: 89.00,
-rating: 4.7,
-reviews: 830,
-sales: "5k+",
-category: "Electronics",
-flash: true,
-soldPercent: 62,
-image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80",
-description: "IP68 waterproof smartwatch with continuous heart rate and sleep tracking."
-},
-{
-id: 3,
-title: "Ultra Waterproof Windbreaker Outdoor Tactical Jacket",
-price: 22.10,
-originalPrice: 55.00,
-rating: 4.9,
-reviews: 412,
-sales: "2.4k+",
-category: "Fashion",
-flash: true,
-soldPercent: 91,
-image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80",
-description: "Breathable thermal jacket designed for hiking, camping, and severe weather."
-},
-{
-id: 4,
-title: "RGB Mechanical Gaming Keyboard Tactile Switches",
-price: 34.00,
-originalPrice: 79.99,
-rating: 4.9,
-reviews: 2150,
-sales: "8k+",
-category: "Electronics",
-flash: true,
-soldPercent: 74,
-image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
-description: "Customizable dynamic RGB backlight modes with durable mechanical switches."
-},
-{
-id: 5,
-title: "Portable Mini Espresso Coffee Maker USB Powered",
-price: 42.80,
-originalPrice: 99.00,
-rating: 4.6,
-reviews: 310,
-sales: "1.2k+",
-category: "Home",
-flash: false,
-image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
-description: "Enjoy fresh espresso on the go! Compact lightweight travel coffee maker."
-},
-{
-id: 6,
-title: "Automatic Smart Robot Vacuum Cleaner App Control",
-price: 88.00,
-originalPrice: 210.00,
-rating: 4.8,
-reviews: 950,
-sales: "3.1k+",
-category: "Home",
-flash: false,
-image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80",
-description: "3-in-1 sweeping, vacuuming, and mopping robot with automatic charging."
-}
+    {
+        id: 1,
+        title: "Lenovo TWS Bluetooth 5.3 Earbuds ANC Active Noise Cancel",
+        price: 14.99,
+        originalPrice: 49.99,
+        rating: 4.8,
+        reviews: 1240,
+        category: "Electronics",
+        flash: true,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 2,
+        title: "Smart Watch AMOLED HD Display Heart Rate Tracker",
+        price: 29.50,
+        originalPrice: 89.00,
+        rating: 4.7,
+        reviews: 830,
+        category: "Electronics",
+        flash: true,
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 3,
+        title: "Ultra Waterproof Windbreaker Outdoor Tactical Jacket",
+        price: 22.10,
+        originalPrice: 55.00,
+        rating: 4.9,
+        reviews: 412,
+        category: "Fashion",
+        flash: true,
+        image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 4,
+        title: "RGB Mechanical Gaming Keyboard Tactile Switches",
+        price: 34.00,
+        originalPrice: 79.99,
+        rating: 4.9,
+        reviews: 2150,
+        category: "Electronics",
+        flash: true,
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 5,
+        title: "Portable Mini Espresso Coffee Maker USB Powered",
+        price: 42.80,
+        originalPrice: 99.00,
+        rating: 4.6,
+        reviews: 310,
+        category: "Home",
+        flash: false,
+        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 6,
+        title: "Automatic Smart Robot Vacuum Cleaner App Control",
+        price: 88.00,
+        originalPrice: 210.00,
+        rating: 4.8,
+        reviews: 950,
+        category: "Home",
+        flash: false,
+        image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 7,
+        title: "Pro Adjustable Dumbbell Set & Fitness Resistance Kit",
+        price: 39.90,
+        originalPrice: 75.00,
+        rating: 4.8,
+        reviews: 520,
+        category: "Sports",
+        flash: true,
+        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 8,
+        title: "Ultrasonic Facial Cleansing & Skincare Spa Device",
+        price: 19.50,
+        originalPrice: 45.00,
+        rating: 4.7,
+        reviews: 640,
+        category: "Beauty",
+        flash: false,
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+    }
 ];
 
-// --- APP STATE ---
 let cart = [];
 let wishlist = [];
 let currentDiscount = 0;
-let activeCategory = 'all';
 
-/* STREAMING_CHUNK:Attaching event handlers on page load... */
 window.onload = function() {
-    renderProducts(productsData);
+    const pageFilter = document.body.getAttribute('data-filter');
+    if (pageFilter) {
+        applyPageFilter(pageFilter);
+    } else {
+        renderProducts(productsData);
+    }
+
     setupCarousel();
     startCountdown();
     updateCartUI();
+    setupChatbot();
 
     const openCartBtn = document.getElementById('open-cart-btn');
     if (openCartBtn) {
@@ -104,9 +116,21 @@ window.onload = function() {
     }
 };
 
+function applyPageFilter(filter) {
+    let filtered = productsData;
+    if (filter === 'flash') {
+        filtered = productsData.filter(p => p.flash);
+    } else if (filter === 'top-rated') {
+        filtered = productsData.filter(p => p.rating >= 4.8);
+    } else if (filter !== 'all') {
+        filtered = productsData.filter(p => p.category === filter);
+    }
+    renderProducts(filtered);
+}
+
 // --- DYNAMIC FLASH DEALS TIMER ---
 function startCountdown() {
-    const INITIAL_TIME = 5 * 3600; // 5 saatlıq taymer
+    const INITIAL_TIME = 5 * 3600;
     let totalSeconds = INITIAL_TIME;
 
     const hoursEl = document.getElementById('hours');
@@ -117,22 +141,15 @@ function startCountdown() {
 
     setInterval(() => {
         totalSeconds--;
+        if (totalSeconds < 0) totalSeconds = INITIAL_TIME;
 
-        if (totalSeconds < 0) {
-            totalSeconds = INITIAL_TIME;
-        }
-
-        const hours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        hoursEl.innerText = String(hours).padStart(2, '0');
-        minutesEl.innerText = String(minutes).padStart(2, '0');
-        secondsEl.innerText = String(seconds).padStart(2, '0');
+        hoursEl.innerText = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        minutesEl.innerText = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        secondsEl.innerText = String(totalSeconds % 60).padStart(2, '0');
     }, 1000);
 }
 
-// --- SLIDER CAROUSEL LOGIC ---
+// --- SLIDER CAROUSEL ---
 function setupCarousel() {
     const slides = document.querySelectorAll('.slider-slide');
     if (!slides.length) return;
@@ -158,17 +175,15 @@ function setupCarousel() {
     }
 }
 
-/* STREAMING_CHUNK:Rendering products and flash deals... */
-// --- RENDER PRODUCTS GRID ---
+// --- RENDER PRODUCTS ---
 function renderProducts(list) {
     const container = document.getElementById('products-grid');
     const badge = document.getElementById('product-count-badge');
-    if (badge) badge.innerText = `${list.length} Items`;
-
+    if (badge) badge.innerText = `${list.length} Məhsul`;
     if (!container) return;
 
     if (list.length === 0) {
-        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #777;">No products found.</p>`;
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #777;">Məhsul tapılmadı.</p>`;
         return;
     }
 
@@ -194,7 +209,7 @@ function renderProducts(list) {
     `).join('');
 }
 
-// --- CART & TOAST LOGIC ---
+// --- CART & TOAST ---
 function addToCart(productId) {
     const product = productsData.find(p => p.id === productId);
     if (!product) return;
@@ -217,10 +232,7 @@ function showToast(message) {
 
     toastMsg.innerText = message;
     toast.classList.add('show');
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 2500);
+    setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
 function updateCartUI() {
@@ -267,11 +279,7 @@ function removeFromCart(productId) {
 function toggleCart(open) {
     const drawer = document.getElementById('cart-drawer');
     if (!drawer) return;
-    if (open) {
-        drawer.classList.add('active');
-    } else {
-        drawer.classList.remove('active');
-    }
+    drawer.classList.toggle('active', open);
 }
 
 function handleCheckout() {
@@ -283,4 +291,87 @@ function handleCheckout() {
     updateCartUI();
     toggleCart(false);
     showToast("Sifarişiniz qəbul olundu!");
+}
+
+// --- AI CHATBOT LOGIC ---
+function setupChatbot() {
+    const toggleBtn = document.getElementById('chatbot-toggle');
+    const closeBtn = document.getElementById('chatbot-close');
+    const win = document.getElementById('chatbot-window');
+    const sendBtn = document.getElementById('chatbot-send');
+    const input = document.getElementById('chatbot-input');
+
+    if (!toggleBtn || !win) return;
+
+    toggleBtn.onclick = () => win.classList.toggle('hidden');
+    if (closeBtn) closeBtn.onclick = () => win.classList.add('hidden');
+
+    if (sendBtn && input) {
+        sendBtn.onclick = () => handleUserChat();
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserChat();
+        });
+    }
+}
+
+function sendQuickChat(text) {
+    const input = document.getElementById('chatbot-input');
+    if (input) {
+        input.value = text;
+        handleUserChat();
+    }
+}
+
+async function handleUserChat() {
+    const input = document.getElementById('chatbot-input');
+    const messagesBox = document.getElementById('chatbot-messages');
+    if (!input || !messagesBox) return;
+
+    const userText = input.value.trim();
+    if (!userText) return;
+
+    messagesBox.innerHTML += `<div class="chat-msg user">${userText}</div>`;
+    input.value = '';
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    const reply = await getBotResponse(userText);
+    messagesBox.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+}
+
+async function getBotResponse(query) {
+    // 1. Əgər Gemini API Key yazılıbsa, real AI-dən cavab al
+    if (GEMINI_API_KEY) {
+        try {
+            const catalogSummary = productsData.map(p => `${p.title} ($${p.price}, ${p.category})`).join("; ");
+            const prompt = `Sən RSR Shopping saytının müştəri dəstək köməkçisisən. Qısa və səmimi Azərbaycan dilində cavab ver. Mağaza məhsulları: ${catalogSummary}. Çatdırılma 7 günədir, $10 üzəri sifarişlər pulsuzdur. Müştəri sualı: ${query}`;
+
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await res.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Bağışlayın, hazırda cavab verə bilmirəm.";
+        } catch (err) {
+            return "Şəbəkə xətası baş verdi, bir az sonra yenidən yoxlayın.";
+        }
+    }
+
+    // 2. API Key yoxdursa, saytın məhsullarını tanıyan daxili köməkçi cavab verir
+    const q = query.toLowerCase();
+    if (q.includes("ucuz") || q.includes("qiymət")) {
+        const cheap = [...productsData].sort((a, b) => a.price - b.price).slice(0, 2);
+        return `Ən sərfəli məhsullarımız: <b>${cheap[0].title}</b> ($${cheap[0].price}) və <b>${cheap[1].title}</b> ($${cheap[1].price}).`;
+    }
+    if (q.includes("çatdırılma") || q.includes("neçə gün")) {
+        return "Bütün sifarişlər <b>7 gün</b> ərzində qlobal çatdırılır və <b>$10-dan yuxarı</b> sifarişlərdə çatdırılma tamamilə <b>PULSUZDUR</b> 🚚.";
+    }
+    if (q.includes("superdeal") || q.includes("endirim")) {
+        return "SuperDeals bölməsində 70%-ə qədər endirimlər aktivdir! Yuxarı menyudan <b>SuperDeals</b> bölməsinə keçib baxa bilərsiniz 🔥.";
+    }
+    if (q.includes("qulaqcıq") || q.includes("earbuds")) {
+        return "<b>Lenovo TWS Bluetooth 5.3 Earbuds</b> hazırda endirimlə cəmi <b>$14.99</b>-dır!";
+    }
+    return "RSR Shopping-də sizə məhsul seçimi, endirimlər və çatdırılma ilə bağlı kömək edə bilərəm. Məsələn, <i>'ən ucuz məhsullar'</i> və ya <i>'çatdırılma'</i> yazaraq yoxlaya bilərsiniz 😊.";
 }

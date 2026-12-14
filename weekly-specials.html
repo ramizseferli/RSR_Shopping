@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSR Shopping - Kateqoriya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<!-- data-filter dəyərləri: Electronics, Fashion, Home, Sports, Beauty, flash, top-rated, all -->
+<body data-filter="flash">
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="RSR_shopping.html" class="brand-logo">
+                <div class="logo-icon">R</div>
+                <div class="logo-text">
+                    <span class="logo-title">RSR<span>Shopping</span></span>
+                    <span class="logo-sub">Express Market</span>
+                </div>
+            </a>
+
+            <div class="header-actions">
+                <a href="RSR_shopping.html" class="action-btn" style="text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span class="action-label">Ana Səhifə</span>
+                </a>
+                <button id="open-cart-btn" class="action-btn">
+                    <div class="icon-wrap">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cart-badge" class="badge badge-cart">0</span>
+                    </div>
+                    <span class="action-label">Səbət</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div class="category-page-banner">
+            <div>
+                <h1>Tech & Electronics</h1>
+                <p>RSR Shopping eksklüziv kolleksiya və sürətli çatdırılma</p>
+            </div>
+            <span id="product-count-badge" class="count-pill">0 Məhsul</span>
+        </div>
+
+        <section class="catalog-section">
+            <div id="products-grid" class="products-grid"></div>
+        </section>
+    </main>
+
+    <!-- SƏBƏT PANELİ -->
+    <div id="cart-drawer" class="cart-drawer-overlay">
+        <div id="cart-backdrop" class="cart-backdrop" onclick="toggleCart(false)"></div>
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Səbətim (<span id="cart-drawer-count">0</span>)</h3>
+                <button onclick="toggleCart(false)" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items-list" class="cart-items-body"></div>
+            <div class="cart-footer">
+                <div class="summary-line"><span>Ara cəm</span><span id="cart-subtotal">$0.00</span></div>
+                <div class="summary-line"><span>Çatdırılma</span><span class="free-text">PULSUZ</span></div>
+                <div class="summary-line total-line"><span>Ümumi məbləğ</span><span id="cart-total">$0.00</span></div>
+                <button onclick="handleCheckout()" class="btn-checkout">
+                    <span>Sifarişi rəsmiləşdir</span><i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast-popup">
+        <div class="toast-icon"><i class="fa-solid fa-check"></i></div>
+        <span id="toast-message">Bildiriş</span>
+    </div>
+
+    <!-- AI CHATBOT -->
+    <div class="chatbot-wrapper">
+        <button id="chatbot-toggle" class="chatbot-toggle-btn">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Dəstək</span>
+        </button>
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <div><strong>RSR AI Köməkçi</strong><small>Onlayn</small></div>
+                </div>
+                <button id="chatbot-close" class="chatbot-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="chat-msg bot">Salam! 👋 Bu bölmədəki məhsullar haqqında nə kömək edə bilərəm?</div>
+            </div>
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbot-input" placeholder="Sualınızı yazın...">
+                <button id="chatbot-send"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
