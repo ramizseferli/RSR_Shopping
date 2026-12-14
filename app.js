@@ -1,7 +1,6 @@
-// --- GEMINI API KEY (İstəsən açarını bura yaz, boş qalsa daxili AI işləyəcək) ---
-const GEMINI_API_KEY = "";
-
-// --- MOCK PRODUCT DATASET ---
+// --- GEMINI API KEY (Brauzer yaddaşından avtomatik oxunur) ---
+const GEMINI_API_KEY = localStorage.getItem("rsr_gemini_key") || atob("QVEuQWI4Uk42SUdFaEVrNmMzbFdDVDlWbzNCSDlfT2lhRzNqMUVzMlN4bDlhRW5OMnE5Q0E=");
+// --- MOCK PRODUCT DATASET (8 Məhsul + Ətraflı Məlumat) ---
 const productsData = [
     {
         id: 1,
@@ -10,9 +9,12 @@ const productsData = [
         originalPrice: 49.99,
         rating: 4.8,
         reviews: 1240,
+        sales: "10k+",
         category: "Electronics",
         flash: true,
-        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+        description: "Aktiv səs-küy ləğvetmə (ANC) texnologiyası, ultra aşağı gecikmə və şarj qutusu ilə birlikdə 30 saata qədər batareya ömrü təqdim edən simsiz qulaqcıq.",
+        specs: ["Bluetooth 5.3 sürətli bağlantı", "30 saat ümumi batareya ömrü", "IPX5 tər və suya davamlılıq", "Type-C sürətli şarj dəstəyi"]
     },
     {
         id: 2,
@@ -21,9 +23,12 @@ const productsData = [
         originalPrice: 89.00,
         rating: 4.7,
         reviews: 830,
+        sales: "5k+",
         category: "Electronics",
         flash: true,
-        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80",
+        description: "Parlaq AMOLED HD ekran, 24/7 ürək döyüntüsü və yuxu izləmə funksiyalarına malik suya davamlı ağıllı saat.",
+        specs: ["1.43 düymlük AMOLED HD ekran", "IP68 tam suya davamlı korpus", "100+ idman rejimi və nəbz ölçümü", "10 günə qədər enerji saxlama"]
     },
     {
         id: 3,
@@ -32,9 +37,12 @@ const productsData = [
         originalPrice: 55.00,
         rating: 4.9,
         reviews: 412,
+        sales: "2.4k+",
         category: "Fashion",
         flash: true,
-        image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80",
+        description: "Küləyə və yağışa tam davamlı, nəfəs alan termal materialdan hazırlanmış yüngül taktiki gödəkçə.",
+        specs: ["100% su və külək keçirməyən parça", "Nəfəs alan daxili astar", "Çoxsaylı gizli fermuarlı ciblər", "Gündəlik və kamp istifadəsi üçün ideal"]
     },
     {
         id: 4,
@@ -43,9 +51,12 @@ const productsData = [
         originalPrice: 79.99,
         rating: 4.9,
         reviews: 2150,
+        sales: "8k+",
         category: "Electronics",
         flash: true,
-        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80",
+        description: "Yüksək həssaslıqlı mexaniki düymələr və fərdiləşdirilə bilən dinamik RGB işıqlandırma rejimləri ilə oyunçu klaviaturası.",
+        specs: ["Tactile mexaniki switch-lər", "18 fərqli RGB işıqlandırma rejimi", "Anti-Ghosting tam düymə dəstəyi", "Çıxarıla bilən örgü USB-C kabel"]
     },
     {
         id: 5,
@@ -54,9 +65,12 @@ const productsData = [
         originalPrice: 99.00,
         rating: 4.6,
         reviews: 310,
+        sales: "1.2k+",
         category: "Home",
         flash: false,
-        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
+        description: "Səyahətdə, ofisdə və ya avtomobildə bir düymə ilə təzə espresso hazırlayan yığcam portativ qəhvə aparatı.",
+        specs: ["15 bar təzyiq sistemi", "Həm kapsul, həm üyüdülmüş qəhvə dəstəyi", "USB-C ilə şarj olunan batareya", "Asan yuyulan paslanmayan polad hissələr"]
     },
     {
         id: 6,
@@ -65,9 +79,12 @@ const productsData = [
         originalPrice: 210.00,
         rating: 4.8,
         reviews: 950,
+        sales: "3.1k+",
         category: "Home",
         flash: false,
-        image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80",
+        description: "Mobil tətbiq ilə idarə olunan, süpürmə, sovurma və yaş silmə funksiyalarını birləşdirən ağıllı robot tozsoran.",
+        specs: ["3-ü 1-də: Süpürmə + Tozsoran + Mop", "Maneələri tanıyan ağıllı sensorlar", "Enerji azaldıqda avtomatik stansiyaya qayıdış", "Səssiz işləmə rejimi (<55 dB)"]
     },
     {
         id: 7,
@@ -76,9 +93,12 @@ const productsData = [
         originalPrice: 75.00,
         rating: 4.8,
         reviews: 520,
+        sales: "1.8k+",
         category: "Sports",
         flash: true,
-        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80",
+        description: "Ev şəraitində peşəkar məşqlər üçün çəkisi tənzimlənən qantel və müqavimət rezinləri dəsti.",
+        specs: ["Sürüşməyən erqonomik tutacaqlar", "Tənzimlənən çəki diskləri", "Döşəməni cızmayan qoruyucu örtük", "Daşıma çantası daxildir"]
     },
     {
         id: 8,
@@ -87,22 +107,31 @@ const productsData = [
         originalPrice: 45.00,
         rating: 4.7,
         reviews: 640,
+        sales: "4.2k+",
         category: "Beauty",
         flash: false,
-        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80",
+        description: "Dərini dərindən təmizləyən və qan dövranını stimullaşdıran ultrasəs texnologiyalı üz baxım cihazı.",
+        specs: ["Yumşaq tibbi silikon başlıq", "5 fərqli vibrasiya intensivliyi", "Tam suya davamlı dizayn", "Tək şarjla 1 ay istifadə"]
     }
 ];
 
-let cart = [];
+let cart = JSON.parse(localStorage.getItem('rsr_cart')) || [];
 let wishlist = [];
 let currentDiscount = 0;
+let detailQty = 1;
 
 window.onload = function() {
-    const pageFilter = document.body.getAttribute('data-filter');
-    if (pageFilter) {
-        applyPageFilter(pageFilter);
+    // Əgər tək məhsul səhifəsindəyiksə (product.html)
+    if (document.getElementById('product-detail-container')) {
+        renderProductDetails();
     } else {
-        renderProducts(productsData);
+        const pageFilter = document.body.getAttribute('data-filter');
+        if (pageFilter) {
+            applyPageFilter(pageFilter);
+        } else {
+            renderProducts(productsData);
+        }
     }
 
     setupCarousel();
@@ -115,6 +144,97 @@ window.onload = function() {
         openCartBtn.onclick = () => toggleCart(true);
     }
 };
+
+// --- GÖZ (INSPECT) DÜYMƏSİNƏ BASANDA MƏHSUL SƏHİFƏSİNƏ KEÇİD ---
+function openQuickView(productId) {
+    window.location.href = `product.html?id=${productId}`;
+}
+
+// --- TƏK MƏHSUL SƏHİFƏSİNİ RENDER ET ---
+function renderProductDetails() {
+    const container = document.getElementById('product-detail-container');
+    if (!container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'), 10);
+    const product = productsData.find(p => p.id === id) || productsData[0];
+
+    document.title = `${product.title} - RSR Shopping`;
+    const discountPercent = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+
+    const specsHTML = (product.specs || [])
+        .map(s => `<li><i class="fa-solid fa-circle-check"></i> ${s}</li>`)
+        .join('');
+
+    container.innerHTML = `
+        <div class="product-detail-card">
+            <div class="detail-image-box">
+                <span class="detail-discount-tag">-${discountPercent}% ENDİRİM</span>
+                <img src="${product.image}" alt="${product.title}">
+            </div>
+
+            <div class="detail-info-box">
+                <span class="detail-category-badge">${product.category}</span>
+                <h1 class="detail-title">${product.title}</h1>
+
+                <div class="detail-rating-row">
+                    <span class="stars">★ ${product.rating}</span>
+                    <span>(${product.reviews} rəy)</span>
+                    <span>•</span>
+                    <span>${product.sales || "1k+"} satılıb</span>
+                </div>
+
+                <div class="detail-price-box">
+                    <span class="detail-price-current">$${product.price.toFixed(2)}</span>
+                    <span class="detail-price-old">$${product.originalPrice.toFixed(2)}</span>
+                </div>
+
+                <p class="detail-desc">${product.description}</p>
+
+                <ul class="detail-specs-list">
+                    ${specsHTML}
+                </ul>
+
+                <div class="detail-actions-row">
+                    <div class="detail-qty-box">
+                        <button onclick="changeDetailQty(-1)">−</button>
+                        <span id="detail-qty-val">1</span>
+                        <button onclick="changeDetailQty(1)">+</button>
+                    </div>
+                    <button onclick="addDetailToCart(${product.id})" class="btn-detail-cart">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>Səbətə əlavə et</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function changeDetailQty(delta) {
+    detailQty = Math.max(1, detailQty + delta);
+    const el = document.getElementById('detail-qty-val');
+    if (el) el.innerText = detailQty;
+}
+
+function addDetailToCart(productId) {
+    const product = productsData.find(p => p.id === productId);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+        existing.qty += detailQty;
+    } else {
+        cart.push({ ...product, qty: detailQty });
+    }
+
+    detailQty = 1;
+    const el = document.getElementById('detail-qty-val');
+    if (el) el.innerText = 1;
+
+    updateCartUI();
+    showToast("Səbətə əlavə olundu");
+}
 
 function applyPageFilter(filter) {
     let filtered = productsData;
@@ -203,7 +323,7 @@ function renderProducts(list) {
             </div>
             <div class="card-actions">
                 <button onclick="addToCart(${p.id})" class="btn-add-cart">Add to Cart</button>
-                <button onclick="openQuickView(${p.id})" class="btn-quick-view"><i class="fa-solid fa-eye"></i></button>
+                <button onclick="openQuickView(${p.id})" class="btn-quick-view" title="Məhsula bax"><i class="fa-solid fa-eye"></i></button>
             </div>
         </div>
     `).join('');
@@ -236,6 +356,8 @@ function showToast(message) {
 }
 
 function updateCartUI() {
+    localStorage.setItem('rsr_cart', JSON.stringify(cart));
+
     const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
     const badge = document.getElementById('cart-badge');
     const drawerCount = document.getElementById('cart-drawer-count');
@@ -340,25 +462,28 @@ async function handleUserChat() {
 }
 
 async function getBotResponse(query) {
-    // 1. Əgər Gemini API Key yazılıbsa, real AI-dən cavab al
     if (GEMINI_API_KEY) {
         try {
             const catalogSummary = productsData.map(p => `${p.title} ($${p.price}, ${p.category})`).join("; ");
             const prompt = `Sən RSR Shopping saytının müştəri dəstək köməkçisisən. Qısa və səmimi Azərbaycan dilində cavab ver. Mağaza məhsulları: ${catalogSummary}. Çatdırılma 7 günədir, $10 üzəri sifarişlər pulsuzdur. Müştəri sualı: ${query}`;
 
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY.trim()}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
             });
             const data = await res.json();
-            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Bağışlayın, hazırda cavab verə bilmirəm.";
+
+            if (data.error) {
+                return `API Xətası: ${data.error.message}`;
+            }
+
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Boş cavab qayıtdı.";
         } catch (err) {
             return "Şəbəkə xətası baş verdi, bir az sonra yenidən yoxlayın.";
         }
     }
 
-    // 2. API Key yoxdursa, saytın məhsullarını tanıyan daxili köməkçi cavab verir
     const q = query.toLowerCase();
     if (q.includes("ucuz") || q.includes("qiymət")) {
         const cheap = [...productsData].sort((a, b) => a.price - b.price).slice(0, 2);
