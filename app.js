@@ -400,8 +400,14 @@ function removeFromCart(productId) {
 
 function toggleCart(open) {
     const drawer = document.getElementById('cart-drawer');
+    const chatbot = document.querySelector('.chatbot-wrapper');
     if (!drawer) return;
+
     drawer.classList.toggle('active', open);
+
+    if (chatbot) {
+        chatbot.style.display = open ? 'none' : '';
+    }
 }
 
 function handleCheckout() {
